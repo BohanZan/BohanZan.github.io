@@ -1,0 +1,78 @@
+/* Site extras on top of retrostrap (classic theme). */
+
+/* Chinese pages use the bundled Noto Sans SC (heihti style);
+   en/ru keep retrostrap's period font stacks. */
+html[lang^="zh"] {
+  --rs-font-body: "Noto Sans SC", var(--rs-font-sans);
+  --rs-font-heading: "Noto Sans SC", var(--rs-font-sans);
+  --rs-font-narrow: "Noto Sans SC", var(--rs-font-sans);
+}
+
+.navbar-spacer {
+  margin-inline-start: auto;
+}
+
+.lang-btn[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+/* --- essay pages --- */
+.essay-article h1 {
+  font-size: var(--rs-font-size-5);
+  line-height: 1.4;
+}
+
+.essay-article h2 {
+  font-size: var(--rs-font-size-4);
+  border-block-end: 2px dotted var(--rs-text-muted);
+  padding-block-end: 2px;
+  margin-block-start: var(--rs-space-5);
+}
+
+.essay-article p {
+  margin-block: var(--rs-space-3);
+  line-height: 1.7;
+}
+
+.essay-article ul {
+  margin-block: var(--rs-space-3);
+}
+
+.essay-article li {
+  margin-block: var(--rs-space-1);
+}
+
+.essay-article blockquote {
+  border: 1px solid;
+  border-color: var(--rs-bevel-shadow) var(--rs-bevel-light)
+    var(--rs-bevel-light) var(--rs-bevel-shadow);
+  background: var(--rs-bg-content);
+  padding: var(--rs-space-2) var(--rs-space-3);
+  margin: var(--rs-space-3) 0;
+  font-size: var(--rs-font-size-2);
+}
+
+.essay-article img {
+  display: block;
+  margin: var(--rs-space-3) auto var(--rs-space-1);
+  border: 2px outset var(--rs-bevel-face);
+  background: #fff;
+  max-width: 100%;
+  height: auto;
+}
+
+/* caption: italic paragraph right after an image */
+.essay-article p:has(> img:only-child) {
+  margin-block-end: 0;
+}
+.essay-article p:has(> img:only-child) + p {
+  text-align: center;
+  font-size: var(--rs-font-size-1);
+  color: var(--rs-text-muted);
+  margin-block-start: 0;
+}
+
+.essay-byline {
+  text-align: end;
+  color: var(--rs-text-muted);
+}

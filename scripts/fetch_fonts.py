@@ -1,8 +1,7 @@
 """Fetch font families from Google Fonts css2 API and bundle woff2 files locally.
 
-Families are all SIL OFL licensed (free for personal and commercial use):
-  - Ma Shan Zheng: Chinese handwriting
-  - Caveat: Latin + Cyrillic handwriting
+Fonts are SIL OFL licensed (free for personal and commercial use):
+  - Noto Sans SC: Chinese heihti (gothic) style
 
 Usage: python scripts/fetch_fonts.py
 Output: public/assets/fonts/<family>/*.woff2 + public/assets/fonts/fonts.css
@@ -12,8 +11,7 @@ import urllib.request
 from pathlib import Path
 
 FAMILIES = {
-    "mashanzheng": "family=Ma+Shan+Zheng",
-    "caveat": "family=Caveat:wght@400;700",
+    "notosanssc": "family=Noto+Sans+SC:wght@400;700",
 }
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")

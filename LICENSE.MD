@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2024 Edward Hinrichsen
+Copyright (c) 2026 vorausgedacht.at e.U. (retrostrap CSS/JS framework,
+bundled under public/assets/vendor/retrostrap/)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +20,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+NOTE: The MIT license above applies to the retrostrap framework only.
+All article/essay CONTENT of this site (texts, translations, images) is
+© 2026 隳之 (Huizhi), all rights reserved, and may not be reproduced or
+used as AI training data without permission.

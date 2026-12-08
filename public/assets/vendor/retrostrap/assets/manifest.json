@@ -1,0 +1,406 @@
+{
+  "bullet-arrow": {
+    "file": "assets/bullet-arrow.png",
+    "size": [
+      9,
+      9
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "bullet-disk": {
+    "file": "assets/bullet-disk.png",
+    "size": [
+      9,
+      9
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "bullet-paw": {
+    "file": "assets/bullet-paw.png",
+    "size": [
+      9,
+      9
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "bullet-star": {
+    "file": "assets/bullet-star.png",
+    "size": [
+      9,
+      9
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "alert-error": {
+    "file": "assets/alert-error.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "alert-info": {
+    "file": "assets/alert-info.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "alert-warn": {
+    "file": "assets/alert-warn.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "award-comet": {
+    "file": "assets/award-comet.png",
+    "size": [
+      30,
+      30
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "icon-floppy": {
+    "file": "assets/icon-floppy.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "icon-mail": {
+    "file": "assets/icon-mail.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "smilies": {
+    "file": "assets/smilies.png",
+    "size": [
+      15,
+      15
+    ],
+    "frames": 12,
+    "fps": 0,
+    "frameNames": [
+      "smile",
+      "sad",
+      "wink",
+      "grin",
+      "tongue",
+      "surprise",
+      "cool",
+      "neutral",
+      "laugh",
+      "heart",
+      "catface",
+      "happy"
+    ]
+  },
+  "hourglass": {
+    "file": "assets/hourglass.png",
+    "size": [
+      15,
+      15
+    ],
+    "frames": 4,
+    "fps": 3
+  },
+  "kugeln-red": {
+    "file": "assets/kugeln-red.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-blue": {
+    "file": "assets/kugeln-blue.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-green": {
+    "file": "assets/kugeln-green.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-gold": {
+    "file": "assets/kugeln-gold.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-purple": {
+    "file": "assets/kugeln-purple.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-cyan": {
+    "file": "assets/kugeln-cyan.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-pink": {
+    "file": "assets/kugeln-pink.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "kugeln-silver": {
+    "file": "assets/kugeln-silver.png",
+    "size": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "neko-gif": {
+    "file": "assets/neko-gif.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 6,
+    "fps": 6,
+    "frameNames": [
+      "sit",
+      "alert",
+      "run1",
+      "run2",
+      "sleep",
+      "groom"
+    ]
+  },
+  "neko-calico": {
+    "file": "assets/neko-calico.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 6,
+    "fps": 6,
+    "frameNames": [
+      "sit",
+      "alert",
+      "run1",
+      "run2",
+      "sleep",
+      "groom"
+    ]
+  },
+  "neko-void": {
+    "file": "assets/neko-void.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 6,
+    "fps": 6,
+    "frameNames": [
+      "sit",
+      "alert",
+      "run1",
+      "run2",
+      "sleep",
+      "groom"
+    ]
+  },
+  "pixel-pet-green": {
+    "file": "assets/pixel-pet-green.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "fps": 0,
+    "frameNames": [
+      "idle",
+      "happy",
+      "hungry",
+      "sleep"
+    ]
+  },
+  "pixel-pet-blue": {
+    "file": "assets/pixel-pet-blue.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "fps": 0,
+    "frameNames": [
+      "idle",
+      "happy",
+      "hungry",
+      "sleep"
+    ]
+  },
+  "pixel-pet-pink": {
+    "file": "assets/pixel-pet-pink.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "fps": 0,
+    "frameNames": [
+      "idle",
+      "happy",
+      "hungry",
+      "sleep"
+    ]
+  },
+  "pixel-pet-gold": {
+    "file": "assets/pixel-pet-gold.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "fps": 0,
+    "frameNames": [
+      "idle",
+      "happy",
+      "hungry",
+      "sleep"
+    ]
+  },
+  "tile-clouds": {
+    "file": "assets/tile-clouds.png",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "tile-confetti": {
+    "file": "assets/tile-confetti.png",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "tile-dither-navy": {
+    "file": "assets/tile-dither-navy.png",
+    "size": [
+      8,
+      8
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "tile-hearts": {
+    "file": "assets/tile-hearts.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "tile-paws": {
+    "file": "assets/tile-paws.png",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "star-divider": {
+    "file": "assets/star-divider.png",
+    "size": [
+      12,
+      11
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "tile-stars": {
+    "file": "assets/tile-stars.png",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "counter-digits": {
+    "file": "assets/counter-digits.png",
+    "size": [
+      11,
+      17
+    ],
+    "frames": 11,
+    "fps": 0
+  },
+  "cursor-arrow": {
+    "file": "assets/cursor-arrow.png",
+    "size": [
+      12,
+      18
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "cursor-hand": {
+    "file": "assets/cursor-hand.png",
+    "size": [
+      14,
+      18
+    ],
+    "frames": 1,
+    "fps": 0
+  },
+  "select-button": {
+    "file": "assets/select-button.png",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "fps": 0
+  }
+}

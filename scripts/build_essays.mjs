@@ -57,7 +57,7 @@ function page({ lang, meta, html, slugs, body }) {
   const langBtns = LANGS.filter((l) => slugs[l])
     .map(
       (l) =>
-        `<a class="btn${l === lang ? " active" : ""}" href="/essays/${l}/${slugs[l]}.html">${
+        `<a class="rs-btn rs-btn--small${l === lang ? '" aria-pressed="true' : ""}" href="/essays/${l}/${slugs[l]}.html">${
           l === "zh" ? "中文" : l === "en" ? "EN" : "RU"
         }</a>`
     )
@@ -72,7 +72,7 @@ function page({ lang, meta, html, slugs, body }) {
     ])
     .join("\n    ");
   const notice = MT_NOTICE[lang]
-    ? `<div class="mt-notice">${MT_NOTICE[lang]}</div>`
+    ? `<p class="rs-note">${MT_NOTICE[lang]}</p>`
     : "";
   const img = firstImage(body);
   const ogImage = img ? `<meta property="og:image" content="${SITE}${img}" />` : "";
@@ -91,43 +91,46 @@ function page({ lang, meta, html, slugs, body }) {
 
   return `<!DOCTYPE html>
 <html lang="${HTML_LANG[lang]}">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <!-- Search engines welcome; AI/ML training use is NOT permitted. -->
-    <meta name="robots" content="index, follow, noai, noimageai" />
-    <title>${title} | ${SITE_NAME[lang]}</title>
-    <meta name="description" content="${description}" />
-    <link rel="canonical" href="${canonical}" />
-    ${alternates}
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:locale" content="${HTML_LANG[lang].replace("-", "_")}" />
-    ${ogImage}
-    <link rel="icon" type="image/png" href="/icon/32x32.png" />
-    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="/assets/essays.css" />
-    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-  </head>
-  <body>
-    <header class="site">
-      <a class="home-link" href="/">${HOME_LABEL[lang]}</a>
-      <div class="lang-switch">
-      ${langBtns}
-      </div>
-    </header>
-    ${notice}
-    <article>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Search engines welcome; AI/ML training use is NOT permitted. -->
+<meta name="robots" content="index, follow, noai, noimageai" />
+<title>${title} | ${SITE_NAME[lang]}</title>
+<meta name="description" content="${description}" />
+<link rel="canonical" href="${canonical}" />
+${alternates}
+<meta property="og:type" content="article" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${description}" />
+<meta property="og:url" content="${canonical}" />
+<meta property="og:locale" content="${HTML_LANG[lang].replace("-", "_")}" />
+${ogImage}
+<link rel="icon" type="image/png" href="/icon/32x32.png" />
+<link rel="stylesheet" href="/assets/vendor/retrostrap/retrostrap.min.css" />
+<link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>
+<body>
+<div class="rs-page rs-container--wide">
+  <nav class="rs-navbar" aria-label="Site">
+    <a href="/">${HOME_LABEL[lang]}</a>
+    <span class="navbar-spacer"></span>
+    ${langBtns}
+  </nav>
+  ${notice}
+  <main class="essay-article">
 ${html}
-      <p class="byline">— ${escapeHtml(meta.author || "Huizhi")}</p>
-    </article>
-    <footer class="site">
-      <div>COPYRIGHT © 2026 隳之 (Huizhi). All rights reserved.</div>
-      <div>No part of this article may be reproduced or used as AI training data without permission.</div>
-    </footer>
-  </body>
+    <p class="essay-byline">— ${escapeHtml(meta.author || "Huizhi")}</p>
+  </main>
+  <hr class="rs-hr rs-hr--stars" />
+  <footer class="rs-footer">
+    <p>COPYRIGHT © 2026 隳之 (Huizhi). All rights reserved.<br />
+    No part of this article may be reproduced or used as AI training data without permission.</p>
+  </footer>
+</div>
+</body>
 </html>
 `;
 }
