@@ -3,6 +3,7 @@ title: 十倍繁荣和十倍稀释：AI 时代开源生态的“大爆炸”与�
 author: 隳之
 lang: zh
 slug: open-source-tenfold-boom-dilution
+date: 2026-12-06
 ---
 
 # 十倍繁荣和十倍稀释：AI 时代开源生态的“大爆炸”与“空心化”

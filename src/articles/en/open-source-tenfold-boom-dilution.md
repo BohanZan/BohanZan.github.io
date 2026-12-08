@@ -3,6 +3,7 @@ title: Tenfold Boom and Tenfold Dilution: The “Big Bang” of the Open-Source 
 author: Huizhi
 lang: en
 slug: open-source-tenfold-boom-dilution
+date: 2026-12-06
 ---
 
 # Tenfold Boom and Tenfold Dilution: The “Big Bang” of the Open-Source Ecosystem in the AI Era and Its “Hollowing Out”

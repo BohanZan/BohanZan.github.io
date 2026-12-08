@@ -1,15 +1,15 @@
-# robots.txt for huizhi.github.io
+# robots.txt for bohanzan.github.io
 #
-# The author does NOT grant permission for any content on this site to be
-# crawled, scraped, reproduced, or used as training data / fine-tuning
-# material for machine learning or AI systems.
+# Policy: search engines are WELCOME to index this site, but crawling for
+# AI/ML training, dataset building or model fine-tuning is NOT permitted.
+# The author reserves all rights for such use.
 #
-# 1) Block ALL crawlers from everything.
+# Default rule (covers Googlebot, Bingbot, DuckDuckBot, Baiduspider,
+# Yandex and other general crawlers): full access.
 User-agent: *
-Disallow: /
+Allow: /
 
-# 2) Explicitly block known AI / LLM training crawlers (belt and braces,
-#    in case a bot ignores the wildcard rule or the wildcard is relaxed later).
+# --- AI / LLM training crawlers: explicitly blocked ---
 User-agent: GPTBot
 Disallow: /
 
@@ -132,3 +132,5 @@ Disallow: /
 
 User-agent: NovaAct
 Disallow: /
+
+Sitemap: https://bohanzan.github.io/sitemap.xml

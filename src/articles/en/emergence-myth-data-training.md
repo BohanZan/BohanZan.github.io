@@ -4,6 +4,7 @@ subtitle: From Yu Deng's Challenge to the Imbalance of Rights Between AI Giants 
 author: Huizhi
 lang: en
 slug: emergence-myth-data-training
+date: 2026-12-08
 ---
 
 # Behind AI's Emergence Myth Lies Inadequately Disclosed Data Training

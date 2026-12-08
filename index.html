@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>隳之 Huizhi – 随想 | Essays</title>
+    <title>Huizhi – Essays | 隳之的随想</title>
     <meta
       name="description"
-      content="隳之（Huizhi）的个人主页：航空航天工程、AI+互联网卫星、AI安全。汇总思想随笔与文章。Personal website of Huizhi: essays on AI safety, data rights and open source."
+      content="Personal website of Huizhi (隳之): essays on AI safety, data rights and open source, in Chinese, English and Russian. 航空航天工程、AI+互联网卫星、AI安全。"
     />
-    <meta name="robots" content="noindex, nofollow, noai, noimageai" />
+    <!-- Search engines welcome; AI/ML training use is NOT permitted. -->
+    <meta name="robots" content="index, follow, noai, noimageai" />
+    <link rel="canonical" href="https://bohanzan.github.io/" />
 
     <link rel="icon" type="image/png" href="/icon/32x32.png" />
 
@@ -24,11 +26,53 @@
     />
     <meta name="theme-color" content="#f6d4b1" />
 
-    <meta property="og:title" content="隳之 Huizhi – 随想 | Essays" />
+    <meta property="og:title" content="Huizhi – Essays | 隳之的随想" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bohanzan.github.io/" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bohanzan.github.io/#website",
+            "url": "https://bohanzan.github.io/",
+            "name": "Huizhi – Essays",
+            "alternateName": "隳之的随想",
+            "inLanguage": ["en", "zh-CN", "ru"],
+            "publisher": { "@id": "https://bohanzan.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://bohanzan.github.io/#person",
+            "name": "Huizhi",
+            "alternateName": "隳之",
+            "url": "https://bohanzan.github.io/",
+            "description": "Prospective PhD student in aerospace engineering (AI + internet satellites). AI safety advocate."
+          },
+          {
+            "@type": "ItemList",
+            "name": "Essays",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "https://bohanzan.github.io/essays/zh/emergence-myth-data-training.html",
+                "name": "AI的涌现神话背后是未被充分告知的数据训练"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "https://bohanzan.github.io/essays/zh/open-source-tenfold-boom-dilution.html",
+                "name": "十倍繁荣和十倍稀释：AI 时代开源生态的“大爆炸”与“空心化”"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
 
@@ -281,13 +325,9 @@
         b.addEventListener("click", () => setLang(b.dataset.setlang));
       });
 
-      const browserLang = (navigator.language || "zh").toLowerCase();
-      const guess = browserLang.startsWith("zh")
-        ? "zh"
-        : browserLang.startsWith("ru")
-        ? "ru"
-        : "en";
-      setLang(localStorage.getItem("lang") || guess);
+      // Default language: English. Chinese and Russian are one click away;
+      // the choice is remembered in localStorage.
+      setLang(localStorage.getItem("lang") || "en");
 
       function closeMenu() {
         document.getElementsByTagName("nav")[0].classList.remove(["active"]);

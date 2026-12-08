@@ -4,6 +4,7 @@ subtitle: 从邓煜的质问看AI巨头与知识生产者的权益失衡和脑�
 author: 隳之
 lang: zh
 slug: emergence-myth-data-training
+date: 2026-12-08
 ---
 
 # AI的涌现神话背后是未被充分告知的数据训练

@@ -1,6 +1,6 @@
 /**
  * Build essay HTML pages from src/articles/{zh,en,ru}/*.md into
- * public/essays/{lang}/{slug}.html
+ * public/essays/{lang}/{slug}.html, plus public/sitemap.xml
  *
  * Usage: node scripts/build_essays.mjs
  */
@@ -11,9 +11,11 @@ import { basename, join } from "node:path";
 const LANGS = ["zh", "en", "ru"];
 const SRC = "src/articles";
 const OUT = "public/essays";
+const SITE = "https://bohanzan.github.io";
 
 const SITE_NAME = { zh: "隳之的随想", en: "Huizhi's Notes", ru: "Заметки Huizhi" };
 const HOME_LABEL = { zh: "← 首页", en: "← Home", ru: "← Главная" };
+const HTML_LANG = { zh: "zh-CN", en: "en", ru: "ru" };
 
 /** Machine-translation notice shown at the top of en/ru essays. */
 const MT_NOTICE = {
@@ -43,8 +45,15 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function page({ lang, meta, html, slugs }) {
+function firstImage(body) {
+  const m = body.match(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/);
+  return m ? m[1] : undefined;
+}
+
+function page({ lang, meta, html, slugs, body }) {
   const title = escapeHtml(meta.title || meta.slug);
+  const description = escapeHtml(meta.subtitle || meta.title || meta.slug);
+  const canonical = `${SITE}/essays/${lang}/${meta.slug}.html`;
   const langBtns = LANGS.filter((l) => slugs[l])
     .map(
       (l) =>
@@ -52,22 +61,55 @@ function page({ lang, meta, html, slugs }) {
           l === "zh" ? "中文" : l === "en" ? "EN" : "RU"
         }</a>`
     )
-    .join("  \n      ");
+    .join("\n      ");
+  const alternates = LANGS.filter((l) => slugs[l])
+    .map(
+      (l) =>
+        `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${SITE}/essays/${l}/${slugs[l]}.html" />`
+    )
+    .concat([
+      `<link rel="alternate" hreflang="x-default" href="${SITE}/essays/zh/${meta.slug}.html" />`,
+    ])
+    .join("\n    ");
   const notice = MT_NOTICE[lang]
     ? `<div class="mt-notice">${MT_NOTICE[lang]}</div>`
     : "";
-  const htmlLang = lang === "zh" ? "zh-CN" : lang;
+  const img = firstImage(body);
+  const ogImage = img ? `<meta property="og:image" content="${SITE}${img}" />` : "";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: meta.title || meta.slug,
+    ...(meta.subtitle ? { alternativeHeadline: meta.subtitle } : {}),
+    inLanguage: HTML_LANG[lang],
+    author: { "@type": "Person", name: meta.author || "Huizhi", url: SITE },
+    ...(meta.date ? { datePublished: meta.date, dateModified: meta.date } : {}),
+    ...(img ? { image: `${SITE}${img}` } : {}),
+    mainEntityOfPage: canonical,
+    isPartOf: { "@type": "WebSite", name: "Huizhi – Essays", url: SITE + "/" },
+  };
 
   return `<!DOCTYPE html>
-<html lang="${htmlLang}">
+<html lang="${HTML_LANG[lang]}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow, noai, noimageai" />
+    <!-- Search engines welcome; AI/ML training use is NOT permitted. -->
+    <meta name="robots" content="index, follow, noai, noimageai" />
     <title>${title} | ${SITE_NAME[lang]}</title>
+    <meta name="description" content="${description}" />
+    <link rel="canonical" href="${canonical}" />
+    ${alternates}
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:locale" content="${HTML_LANG[lang].replace("-", "_")}" />
+    ${ogImage}
     <link rel="icon" type="image/png" href="/icon/32x32.png" />
     <link rel="stylesheet" href="/assets/fonts/fonts.css" />
     <link rel="stylesheet" href="/assets/essays.css" />
+    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   </head>
   <body>
     <header class="site">
@@ -110,18 +152,43 @@ for (const lang of LANGS) {
 }
 
 let count = 0;
+const sitemapUrls = [];
 for (const [slug, langs] of Object.entries(bySlug)) {
-  const slugs = Object.fromEntries(
-    Object.entries(langs).map(([l]) => [l, slug])
-  );
+  const slugs = Object.fromEntries(Object.entries(langs).map(([l]) => [l, slug]));
   for (const [lang, { meta, body }] of Object.entries(langs)) {
     const html = marked.parse(body);
     const dir = join(OUT, lang);
     mkdirSync(dir, { recursive: true });
     const file = join(dir, `${slug}.html`);
-    writeFileSync(file, page({ lang, meta, html, slugs }), "utf8");
+    writeFileSync(file, page({ lang, meta, html, slugs, body }), "utf8");
     console.log("wrote", file);
     count++;
   }
+  const lastmod = langs.zh?.meta.date || langs.en?.meta.date;
+  for (const lang of Object.keys(langs)) {
+    const links = Object.keys(langs)
+      .map(
+        (l) =>
+          `      <xhtml:link rel="alternate" hreflang="${HTML_LANG[l]}" href="${SITE}/essays/${l}/${slug}.html" />`
+      )
+      .join("\n");
+    sitemapUrls.push(`  <url>
+    <loc>${SITE}/essays/${lang}/${slug}.html</loc>
+${lastmod ? `    <lastmod>${lastmod}</lastmod>` : ""}
+${links}
+  </url>`);
+  }
 }
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>${SITE}/</loc>
+  </url>
+${sitemapUrls.join("\n")}
+</urlset>
+`;
+writeFileSync("public/sitemap.xml", sitemap, "utf8");
+console.log("wrote public/sitemap.xml");
 console.log(`done: ${count} pages`);
