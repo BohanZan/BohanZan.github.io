@@ -13,7 +13,7 @@ const SRC = "src/articles";
 const OUT = "public/essays";
 const SITE = "https://bohanzan.github.io";
 
-const SITE_NAME = { zh: "隳之的随想", en: "Huizhi's Notes", ru: "Заметки Huizhi" };
+const SITE_NAME = { zh: "隳之's Oval", en: "Huizhi's Oval", ru: "Huizhi's Oval" };
 const HOME_LABEL = { zh: "← 首页", en: "← Home", ru: "← Главная" };
 const HTML_LANG = { zh: "zh-CN", en: "en", ru: "ru" };
 
@@ -86,7 +86,7 @@ function page({ lang, meta, html, slugs, body }) {
     ...(meta.date ? { datePublished: meta.date, dateModified: meta.date } : {}),
     ...(img ? { image: `${SITE}${img}` } : {}),
     mainEntityOfPage: canonical,
-    isPartOf: { "@type": "WebSite", name: "Huizhi – Essays", url: SITE + "/" },
+    isPartOf: { "@type": "WebSite", name: "Huizhi's Oval", url: SITE + "/" },
   };
 
   return `<!DOCTYPE html>
