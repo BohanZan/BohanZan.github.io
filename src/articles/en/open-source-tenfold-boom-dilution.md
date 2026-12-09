@@ -57,9 +57,12 @@ There is no question that community developers and software users have limited a
 
 There is no question that while a flood of AI projects dilutes the ecosystem's attention, maintainers of leading open-source projects with active merges must also contend with the maintenance pressure of the AI era. First, everyone will agree that AI, when misused, automatically produces code that is hard to maintain over the long term, and that — because of fractured stylistic consistency, developers' poor engineering habits in guiding agents, and agent context rot — many AI-generated modules lack healthy iteration after delivery. The statistics in Sawada et al., 2026 demonstrate this: AI commits tend to pile on new features (feat) while receiving fewer subsequent visits, whereas human code shows healthier follow-up behavior (fix and docs) and bug fixes.
 
-![Sawada et al. (2026): comparison of subsequent commit behavior for AI- vs. human-created files](/assets/essays/a2/shared/image4.png)
+![Sawada et al. (2026): comparison of subsequent commit behavior for AI- vs. human-created files](/assets/essays/a2/shared/image4.png "Sawada et al. (2026): comparison of subsequent commit behavior for AI- vs. human-created files")
 
-![Sawada et al. (2026): commit-category statistics table](/assets/essays/a2/shared/image5.png)
+![Sawada et al. (2026): commit-category statistics table](/assets/essays/a2/shared/image5.png "Sawada et al. (2026): commit-category statistics table")
+
+
+*Source: Sawada, Shota, et al. "To What Extent Does Agent-generated Code Require Maintenance? An Empirical Study." arXiv preprint arXiv:2605.06464 (2026).*
 
 The surge in pull requests is testing the open-source community's review capacity. The Copilot era brought the first wave of low-quality PRs; after a brief absorption period, the spread of the GPT-4o model and coding agents sent total monthly PR volume growing exponentially once again. It is against this backdrop that Linus had to draw a red line, lashing out at know-nothings who misuse AI to produce drive-by patches that exist only for visibility; contributors who just want the experience of a single commit record without intending to genuinely understand the code or invest in the community are dumping vast amounts of AI Slop into public repositories. Fortunately, the automated AI code review and merge mechanisms that emerged in 2026 have shouldered part of the pressure (though this still does not solve the hard problem of code quality control); otherwise human maintainers would either exhaust themselves in review fatigue or simply watch their projects sink into the AI Slop swamp. Automation without quality control, left unchecked, does not qualify as genuine industrial progress.
 

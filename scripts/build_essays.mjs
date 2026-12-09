@@ -113,7 +113,7 @@ ${ogImage}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
-<div class="rs-page rs-container--wide">
+<div class="rs-page rs-container rs-container--wide">
   <nav class="rs-navbar" aria-label="Site">
     <a href="/">${HOME_LABEL[lang]}</a>
     <span class="navbar-spacer"></span>
@@ -159,7 +159,13 @@ const sitemapUrls = [];
 for (const [slug, langs] of Object.entries(bySlug)) {
   const slugs = Object.fromEntries(Object.entries(langs).map(([l]) => [l, slug]));
   for (const [lang, { meta, body }] of Object.entries(langs)) {
-    const html = marked.parse(body);
+    const html = marked
+      .parse(body)
+      .replace(
+        /<p>(<img\b[^>]*?title="([^"]*)"[^>]*?>)<\/p>/g,
+        (m, img, caption) =>
+          `<figure class="essay-figure">${img}<figcaption>${caption}</figcaption></figure>`
+      );
     const dir = join(OUT, lang);
     mkdirSync(dir, { recursive: true });
     const file = join(dir, `${slug}.html`);

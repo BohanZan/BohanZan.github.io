@@ -1,5 +1,14 @@
 /* Site extras on top of retrostrap (classic theme). */
 
+/* Larger type site-wide; nothing below ~13.5px. */
+html {
+  font-size: 18px;
+}
+:root {
+  --rs-font-size-1: 0.75rem;
+  --rs-font-size-2: 0.875rem;
+}
+
 /* Chinese pages use the bundled Noto Sans SC (heihti style);
    en/ru keep retrostrap's period font stacks. */
 html[lang^="zh"] {
@@ -71,15 +80,18 @@ html[lang^="zh"] {
   height: auto;
 }
 
-/* caption: italic paragraph right after an image */
-.essay-article p:has(> img:only-child) {
-  margin-block-end: 0;
-}
-.essay-article p:has(> img:only-child) + p {
+/* Figures with an explicit caption (markdown image title syntax) */
+.essay-figure {
+  margin: var(--rs-space-4) auto;
   text-align: center;
-  font-size: var(--rs-font-size-1);
+}
+.essay-figure img {
+  margin-bottom: 0;
+}
+.essay-figure figcaption {
+  font-size: var(--rs-font-size-2);
   color: var(--rs-text-muted);
-  margin-block-start: 0;
+  margin-top: var(--rs-space-1);
 }
 
 .essay-byline {

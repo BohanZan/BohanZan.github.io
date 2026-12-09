@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"十倍繁荣和十倍稀释：AI 时代开源生态的“大爆炸”与“空心化”","inLanguage":"zh-CN","author":{"@type":"Person","name":"隳之","url":"https://bohanzan.github.io"},"datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://bohanzan.github.io/assets/essays/a2/zh/image1.png","mainEntityOfPage":"https://bohanzan.github.io/essays/zh/open-source-tenfold-boom-dilution.html","isPartOf":{"@type":"WebSite","name":"Huizhi's Oval","url":"https://bohanzan.github.io/"}}</script>
 </head>
 <body>
-<div class="rs-page rs-container--wide">
+<div class="rs-page rs-container rs-container--wide">
   <nav class="rs-navbar" aria-label="Site">
     <a href="/">← 首页</a>
     <span class="navbar-spacer"></span>
@@ -72,11 +72,12 @@
 <p>毫无疑问，社区开发者和软件用户的注意力和精力都是有限的，而市场对于开源软件的总需求也是有限的。这些事实位于传统开源哲学的盲区。项目的膨胀下是注意力的荒原，开源精神赞美过集市的热闹和去中心化，但未曾解答集市上的商品严重过剩且无人问津时，集市的运转是否能保持健康。开源社区的明星在传道时显然不会有星标焦虑，因为他们随手写下的项目就不乏访客，随口一句话可以成为行业金句，而他们写下的文章会被畅销书出版商重金签约；AI工具的便捷对于他们几乎只有正反馈。但对新入场的初级开发者而言，新项目正淹没在 AI 生成的汪洋大海里，几乎无法获得起码的关注与协作反馈。开源逐渐从创造力、成就感和声望满足驱动的享受，变为了需要进行一段时间无偿打工作为交换才能挤进的封闭圈子。换句话说，AI工具的确极大增加了项目的数量，但是却没有让开发者之间的联系变得更加紧密，没有创造出更多开发者彼此欣赏项目的机会，因此这种项目量的夸张繁荣不能折射出开源生态的真正繁荣。</p>
 <h2>PR（合并请求）膨胀和日益增大的维护难度</h2>
 <p>毫无疑问，正当大量AI项目稀释了生态注意力的同时，对于有活跃合并的头部开源项目维护者，他们也必须去面对AI时代带来的维护重压。首先，所有人都会同意，AI会在使用不当时自动地产出难以长期维护的代码，且由于代码风格一致性割裂、开发者引导Agent的工程习惯欠佳和Agent上下文腐化等，大量由 AI 生成的模块在交付后缺乏健康的迭代。Sawada et al., 2026 中的统计说明了这一点：AI提交往往在堆砌新特性（feat）的同时会得到更少的后续光顾，而人类的代码则有更健康的后续行为（fix和docs）和修复bug。</p>
-<p><img src="/assets/essays/a2/shared/image4.png" alt="Sawada et al. (2026)：AI与人类创建文件的后续提交行为对比"></p>
-<p><img src="/assets/essays/a2/shared/image5.png" alt="Sawada et al. (2026)：提交类别统计表"></p>
+<figure class="essay-figure"><img src="/assets/essays/a2/shared/image4.png" alt="Sawada et al. (2026)：AI与人类创建文件的后续提交行为对比" title="Sawada et al. (2026)：AI与人类创建文件的后续提交行为对比"><figcaption>Sawada et al. (2026)：AI与人类创建文件的后续提交行为对比</figcaption></figure>
+<figure class="essay-figure"><img src="/assets/essays/a2/shared/image5.png" alt="Sawada et al. (2026)：提交类别统计表" title="Sawada et al. (2026)：提交类别统计表"><figcaption>Sawada et al. (2026)：提交类别统计表</figcaption></figure>
+<p><em>出处：Sawada, Shota, et al. &quot;To What Extent Does Agent-generated Code Require Maintenance? An Empirical Study.&quot; arXiv preprint arXiv:2605.06464 (2026).</em></p>
 <p>Pull Request（PR）的激增正在考验开源社区的审核效率。Copilot时代带来了首波低质PR；在短暂的消化期过后，随着GPT-4o模型与编程Agent的普及，每月 PR总量再次呈指数级增长。正是在这一背景下，Linus不得不划下红线，痛斥一窍不通的人乱用 AI所制造的路过式刷存在感补丁（drive-by patches）；那些只想体验一次提交记录、却不打算真正理解代码或投入社区的贡献者，正在把大量AI Slop（AI低质量内容）倾倒进公共仓库。好在 2026 年兴起的 AI 自动代码审查与合并机制分担了一部分压力（但这仍不能解决代码质量控制的难题），否则人类维护者要么在审核疲劳中耗尽心力，要么只能眼睁睁看着项目沉没在 AI Slop的泥潭里。缺乏质量控制、不受控制的自动化并不能称为合格的工业化进步。</p>
 <p><img src="/assets/essays/a2/zh/image6.png" alt="GitHub每月PR总量的变化"></p>
-<p>*有趣的是，不同项目的抗冲击能力出现了明显分化。*对于具有悠久历史和稳定维护者的老牌开源项目，在 AI 时代依然保持着与前 AI 时代几乎无异的代码增长率与提交节奏。这说明具有良好项目管理经验的开源项目在AI时代仍然可以保持质量并没有随着项目膨胀的趋势而随波逐流。不过，一些AI时代乘风兴起的新项目就缺少克制的项目管理了。即便考虑到新项目在早期天然需要快速扩张，如openClaw和openCode项目依然出现了失控的增量，其代码库几乎完全无法维持一个正常的体量，深陷AI slop的泥潭。它经历了代码量的急速膨胀，而这些膨胀很大程度并不带来软件可用性的增强。</p>
+<p><em>有趣的是，不同项目的抗冲击能力出现了明显分化。</em> 对于具有悠久历史和稳定维护者的老牌开源项目，在 AI 时代依然保持着与前 AI 时代几乎无异的代码增长率与提交节奏。这说明具有良好项目管理经验的开源项目在AI时代仍然可以保持质量并没有随着项目膨胀的趋势而随波逐流。不过，一些AI时代乘风兴起的新项目就缺少克制的项目管理了。即便考虑到新项目在早期天然需要快速扩张，如openClaw和openCode项目依然出现了失控的增量，其代码库几乎完全无法维持一个正常的体量，深陷AI slop的泥潭。它经历了代码量的急速膨胀，而这些膨胀很大程度并不带来软件可用性的增强。</p>
 <p><img src="/assets/essays/a2/zh/image7.png" alt="老牌项目与新兴AI时代项目的代码量增长对比"></p>
 <p>最后，针对 DHH 提出的“AI 打破了程序员神职阶层、实现了开源平权”这一论断，我们统计了 GitHub 上关注者超过 10,000 人的头部开源维护者的区位分布。具有先发优势的北美和欧洲依然遥遥领先（这和前AI时代的分布几乎如出一辙，因此没有放出前AI时代的分布图），而AI工具引入的这几年里几乎没有给其他国家的开发者开放更多上升通道，反而让所有人不得不交一笔“AI什一税”。因此，我们很难认定AI工具像DHH所说的，把这层（教士和神职人员的）中介彻底打破。“平权效应”似乎只在欧洲和美国技术圈层内部共享，以至于对于渴望进入全球顶尖开源殿堂的开发者而言，身处北美或欧洲的生态网络依然是一道隐形门槛。即使你掌握了和他们一样的工具，一层鸿沟仍然存在，文化资本不会因为AI的引入骤然消失。更何况在现实的地缘格局下，“掌握同样的工具”本身都可能是一种奢望，例如在中国和俄罗斯等国家或地区，使用顶尖的编程模型依然受到美国的封锁；而在诸多地区，大部分开发者也深受没有经济能力购买顶尖模型的困扰。</p>
 <p><img src="/assets/essays/a2/zh/image8.png" alt="GitHub头部开源维护者的区位分布"></p>
