@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huizhi's Oval | 隳之's Oval</title>
-<meta name="description" content="Personal website of Huizhi (隳之): essays on AI safety, data rights and open source, in Chinese, English and Russian. 航空航天工程、AI+互联网卫星、AI安全。">
+<title>Insights from Huizhi, an independent technology world criticizer. | Safe and sustainable development of AI, Anti-technofeudalism.</title>
+<meta name="description" content="Insights from Huizhi, an independent technology criticizer: essays on AI safety, anti-technofeudalism, human-centered AI, data rights and open source, in Chinese, English and Russian.">
 <!-- Search engines welcome; AI/ML training use is NOT permitted. -->
 <meta name="robots" content="index, follow, noai, noimageai">
 <link rel="canonical" href="https://bohanzan.github.io/">
 <link rel="icon" type="image/png" href="/icon/32x32.png">
 <link rel="manifest" href="/manifest.json">
-<meta property="og:title" content="Huizhi's Oval | 隳之's Oval">
+<meta property="og:title" content="Insights from Huizhi, an independent technology world criticizer. | Safe and sustainable development of AI, Anti-technofeudalism.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bohanzan.github.io/">
+<meta property="og:image" content="https://bohanzan.github.io/assets/front-logo.jpg">
 <link rel="stylesheet" href="/assets/vendor/retrostrap/retrostrap.min.css">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -25,7 +26,7 @@
       "@type": "WebSite",
       "@id": "https://bohanzan.github.io/#website",
       "url": "https://bohanzan.github.io/",
-      "name": "Huizhi's Oval",
+      "name": "Insights from Huizhi, an independent technology world criticizer",
       "alternateName": "隳之's Oval",
       "inLanguage": ["en", "zh-CN", "ru"],
       "publisher": { "@id": "https://bohanzan.github.io/#person" }
@@ -36,7 +37,7 @@
       "name": "Huizhi",
       "alternateName": "隳之",
       "url": "https://bohanzan.github.io/",
-      "description": "Prospective PhD student in aerospace engineering (AI + internet satellites). AI safety advocate."
+      "description": "Independent technology critic; prospective PhD student in aerospace engineering (AI + internet satellites). AI safety advocate."
     },
     {
       "@type": "ItemList",
@@ -77,9 +78,8 @@
   </nav>
 
   <header class="rs-center">
-    <div data-lang="en"><h1 class="site-title rs-font-6">HUIZHI'S OVAL</h1></div>
-    <div data-lang="zh"><h1 class="site-title rs-font-6">隳之's OVAL</h1></div>
-    <div data-lang="ru"><h1 class="site-title rs-font-6">HUIZHI'S OVAL</h1></div>
+    <img class="site-logo" src="/assets/front-logo.jpg"
+         alt="Insights of Huizhi — an independent technology criticizer">
     <div class="rs-marquee" data-rs-marquee-speed="normal">
       <span class="rs-marquee__content" data-lang="en">·˖✶ welcome to my little corner of the web ✶˖· essays on AI, data rights &amp; open source</span>
       <span class="rs-marquee__content" data-lang="zh">·˖✶ 欢迎来到我的主页 ✶˖· 这里汇总我的随想与文章</span>
@@ -90,6 +90,14 @@
   <hr class="rs-hr rs-hr--stars">
 
   <main id="main">
+
+    <section class="rs-panel" id="topics">
+      <h2 class="rs-panel__title" data-i18n="topics-title">Current topic</h2>
+      <p class="rs-center">
+        Anti-Technofeudalism · Safe and Sustainable Development of AI ·
+        Human-Centered AI · Technological Conservatism · AI safety
+      </p>
+    </section>
 
     <section class="rs-panel" id="about">
       <h2 class="rs-panel__title" data-i18n="about-title">About me</h2>
@@ -201,7 +209,7 @@
 const I18N = {
   en: {
     "nav-home": "Home", "nav-essays": "Essays", "nav-about": "About",
-    "about-title": "About me", "essays-title": "Essays", "contact-title": "Contact",
+    "about-title": "About me", "essays-title": "Essays", "topics-title": "Current topic", "contact-title": "Contact",
     "contact-text": "Find me on", "contact-text2": ".", "contact-mail": "Email:",
     "rights": "All rights reserved.",
     "noai": "No part of this site may be reproduced or used as AI training data without permission.",
@@ -209,7 +217,7 @@ const I18N = {
   },
   zh: {
     "nav-home": "首页", "nav-essays": "随想", "nav-about": "关于",
-    "about-title": "关于我", "essays-title": "随想", "contact-title": "联系",
+    "about-title": "关于我", "essays-title": "随想", "topics-title": "当前议题", "contact-title": "联系",
     "contact-text": "可以在", "contact-text2": "上找到我。", "contact-mail": "邮箱：",
     "rights": "保留所有权利。",
     "noai": "本网站内容未经许可不得被转载或用作人工智能训练语料。",
@@ -217,7 +225,7 @@ const I18N = {
   },
   ru: {
     "nav-home": "Главная", "nav-essays": "Эссе", "nav-about": "Обо мне",
-    "about-title": "Обо мне", "essays-title": "Эссе", "contact-title": "Контакт",
+    "about-title": "Обо мне", "essays-title": "Эссе", "topics-title": "Текущая тема", "contact-title": "Контакт",
     "contact-text": "Меня можно найти на", "contact-text2": ".", "contact-mail": "Почта:",
     "rights": "Все права защищены.",
     "noai": "Никакая часть этого сайта не может быть воспроизведена или использована как обучающие данные для ИИ без разрешения.",

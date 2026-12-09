@@ -1,5 +1,7 @@
 # BohanZan.github.io
 
+Insights from Huizhi, an independent technology world criticizer. | Safe and sustainable development of AI, Anti-technofeudalism.
+
 隳之（Huizhi）的个人主页 / Personal website: <https://bohanzan.github.io>
 
 三语（英/中/俄，默认英文）随想与文章。Trilingual (en/zh/ru) essays.

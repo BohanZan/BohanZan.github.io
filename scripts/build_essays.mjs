@@ -13,7 +13,7 @@ const SRC = "src/articles";
 const OUT = "public/essays";
 const SITE = "https://bohanzan.github.io";
 
-const SITE_NAME = { zh: "隳之's Oval", en: "Huizhi's Oval", ru: "Huizhi's Oval" };
+const SITE_NAME = { zh: "Insights from Huizhi", en: "Insights from Huizhi", ru: "Insights from Huizhi" };
 const HOME_LABEL = { zh: "← 首页", en: "← Home", ru: "← Главная" };
 const HTML_LANG = { zh: "zh-CN", en: "en", ru: "ru" };
 
