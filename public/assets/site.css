@@ -27,8 +27,6 @@ html[lang^="zh"] {
   margin: 0 auto;
   width: min(560px, 92%);
   height: auto;
-  background: #fff;
-  border: 2px outset var(--rs-bevel-face);
 }
 
 .lang-btn[aria-pressed="true"] {
