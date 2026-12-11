@@ -1,8 +1,8 @@
 /* Site extras on top of retrostrap (classic theme). */
 
-/* Larger type site-wide; nothing below ~13.5px. */
+/* Larger type site-wide; nothing below ~15px. */
 html {
-  font-size: 18px;
+  font-size: 20px;
 }
 :root {
   --rs-font-size-1: 0.75rem;

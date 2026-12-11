@@ -46,4 +46,25 @@
       <xhtml:link rel="alternate" hreflang="en" href="https://bohanzan.github.io/essays/en/open-source-tenfold-boom-dilution.html" />
       <xhtml:link rel="alternate" hreflang="ru" href="https://bohanzan.github.io/essays/ru/open-source-tenfold-boom-dilution.html" />
   </url>
+  <url>
+    <loc>https://bohanzan.github.io/essays/zh/the-new-babel-tower.html</loc>
+    <lastmod>2026-12-11</lastmod>
+      <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bohanzan.github.io/essays/zh/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bohanzan.github.io/essays/en/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="ru" href="https://bohanzan.github.io/essays/ru/the-new-babel-tower.html" />
+  </url>
+  <url>
+    <loc>https://bohanzan.github.io/essays/en/the-new-babel-tower.html</loc>
+    <lastmod>2026-12-11</lastmod>
+      <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bohanzan.github.io/essays/zh/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bohanzan.github.io/essays/en/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="ru" href="https://bohanzan.github.io/essays/ru/the-new-babel-tower.html" />
+  </url>
+  <url>
+    <loc>https://bohanzan.github.io/essays/ru/the-new-babel-tower.html</loc>
+    <lastmod>2026-12-11</lastmod>
+      <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bohanzan.github.io/essays/zh/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bohanzan.github.io/essays/en/the-new-babel-tower.html" />
+      <xhtml:link rel="alternate" hreflang="ru" href="https://bohanzan.github.io/essays/ru/the-new-babel-tower.html" />
+  </url>
 </urlset>

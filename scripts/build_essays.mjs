@@ -17,11 +17,25 @@ const SITE_NAME = { zh: "Insights from Huizhi", en: "Insights from Huizhi", ru: 
 const HOME_LABEL = { zh: "← 首页", en: "← Home", ru: "← Главная" };
 const HTML_LANG = { zh: "zh-CN", en: "en", ru: "ru" };
 
-/** Machine-translation notice shown at the top of en/ru essays. */
-const MT_NOTICE = {
-  en: "As the author has been too busy, this article was machine-translated. I will update it with a human-translated/proofread version — or publish articles originally written in this language — when I have time.",
-  ru: "Так как автор был очень занят, эта статья переведена машиной. Когда у меня появится время, я обновлю её человеческим переводом/вычиткой или опубликую статьи, изначально написанные на этом языке.",
+/**
+ * Machine-translation notice for translated pages, phrased in the target
+ * language and mentioning the language the piece was originally written in.
+ */
+const ORIGIN_NAME = {
+  zh: { en: "the Chinese", zh: "中文", ru: "китайского" },
+  en: { en: "the English", zh: "英文", ru: "английского" },
 };
+
+function mtNotice(targetLang, sourceLang) {
+  if (!sourceLang || targetLang === sourceLang) return "";
+  const src = ORIGIN_NAME[sourceLang]?.[targetLang] ?? sourceLang;
+  const texts = {
+    en: `As the author has been too busy, this article was machine-translated from ${src} original. I will update it with a human-translated/proofread version — or publish articles originally written in this language — when I have time.`,
+    zh: `由于作者本人较为繁忙未有时间，本文章由机器翻译（原文为${src}）。我会在我有空的时候更新人工翻译/校对的版本或其他以该语言为底版写作的文章。`,
+    ru: `Так как автор был очень занят, эта статья переведена машиной с ${src} оригинала. Когда у меня появится время, я обновлю её человеческим переводом/вычиткой или опубликую статьи, изначально написанные на этом языке.`,
+  };
+  return texts[targetLang] || "";
+}
 
 function parseFrontMatter(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -71,9 +85,8 @@ function page({ lang, meta, html, slugs, body }) {
       `<link rel="alternate" hreflang="x-default" href="${SITE}/essays/zh/${meta.slug}.html" />`,
     ])
     .join("\n    ");
-  const notice = MT_NOTICE[lang]
-    ? `<p class="rs-note">${MT_NOTICE[lang]}</p>`
-    : "";
+  const noticeText = mtNotice(lang, meta.original || "zh");
+  const notice = noticeText ? `<p class="rs-note">${noticeText}</p>` : "";
   const img = firstImage(body);
   const ogImage = img ? `<meta property="og:image" content="${SITE}${img}" />` : "";
   const jsonLd = {
