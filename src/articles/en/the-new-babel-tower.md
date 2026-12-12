@@ -1,5 +1,5 @@
 ---
-title: The New Babel Tower
+title: The New Tower of Babel
 author: Huizhi
 lang: en
 slug: the-new-babel-tower
@@ -7,7 +7,7 @@ original: en
 date: 2026-12-11
 ---
 
-# The New Babel Tower
+# The New Tower of Babel
 
 ![The Confusion of Tongues. Gustave Doré.](/assets/essays/a3/the-confusion-of-tongues.png "The Confusion of Tongues. Gustave Doré.")
 
