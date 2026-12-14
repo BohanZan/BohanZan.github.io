@@ -66,7 +66,7 @@ function firstImage(body) {
 
 function page({ lang, meta, html, slugs, body }) {
   const title = escapeHtml(meta.title || meta.slug);
-  const description = escapeHtml(meta.subtitle || meta.title || meta.slug);
+  const description = escapeHtml(meta.description || meta.subtitle || meta.title || meta.slug);
   const canonical = `${SITE}/essays/${lang}/${meta.slug}.html`;
   const langBtns = LANGS.filter((l) => slugs[l])
     .map(
@@ -96,7 +96,7 @@ function page({ lang, meta, html, slugs, body }) {
     ...(meta.subtitle ? { alternativeHeadline: meta.subtitle } : {}),
     inLanguage: HTML_LANG[lang],
     author: { "@type": "Person", name: meta.author || "Huizhi", url: SITE },
-    ...(meta.date ? { datePublished: meta.date, dateModified: meta.date } : {}),
+    ...(meta.date ? { datePublished: meta.date, dateModified: meta.updated || meta.date } : {}),
     ...(img ? { image: `${SITE}${img}` } : {}),
     mainEntityOfPage: canonical,
     isPartOf: { "@type": "WebSite", name: "Huizhi's Oval", url: SITE + "/" },
@@ -186,8 +186,8 @@ for (const [slug, langs] of Object.entries(bySlug)) {
     console.log("wrote", file);
     count++;
   }
-  const lastmod = langs.zh?.meta.date || langs.en?.meta.date;
   for (const lang of Object.keys(langs)) {
+    const lastmod = langs[lang].meta.updated || langs[lang].meta.date;
     const links = Object.keys(langs)
       .map(
         (l) =>
@@ -203,7 +203,7 @@ ${links}
 }
 
 const allDates = Object.values(bySlug)
-  .flatMap((langs) => Object.values(langs).map((a) => a.meta.date))
+  .flatMap((langs) => Object.values(langs).map((a) => a.meta.updated || a.meta.date))
   .filter(Boolean)
   .sort();
 const homeLastmod = allDates[allDates.length - 1];
