@@ -1,10 +1,12 @@
 ---
 title: The New Tower of Babel
+description: Artificial intelligence is becoming our new Tower of Babel. The Internet connected humanity in an instant, yet it also trapped us in algorithmic echo chambers, and now that the information gap has vanished, oligopolistic firms collect money and attention as taxes from the techno-feudal lords of the cloud. Averaged, homogenized AI may bring a new confusion of tongues, as people who use it to form their thoughts and words eventually lose the ability to read and write for themselves. Today's AI visionaries dream of omniscience and immortality through recursive self-improving superintelligence, yet the more we depend on this homogeneous, centralized technology, the more fragile and dehumanized we and the world become. The author warns against surrendering more ground to technofeudalism and totalitarianism. The centralized tower is inherently fragile, and its collapse would not be a punishment but a salvation, restoring the diversity of languages, thoughts, expressions and cultures to human civilization.
 author: Huizhi
 lang: en
 slug: the-new-babel-tower
 original: en
 date: 2026-12-11
+updated: 2026-12-16
 ---
 
 # The New Tower of Babel

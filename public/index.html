@@ -202,6 +202,59 @@
       </div>
     </section>
 
+    <section class="rs-panel" id="comments">
+      <h2 class="rs-panel__title" data-i18n="comments-title">Comments</h2>
+
+      <div data-lang="en">
+        <p>Want to leave a comment? Open a <b>pull request</b> that adds one
+        <code>.txt</code> file to the
+        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+        folder of this project. The file starts with a <code>Name:</code> line
+        (max 30 characters), an optional <code>Date: YYYY-MM-DD</code> line, a
+        blank line, then your comment (max 1000 characters):</p>
+        <pre>Name: your name
+Date: 2026-12-16
+
+Your comment here.</pre>
+        <p><small>Comments appear here after the pull request is merged and the
+        site is rebuilt. Comments longer than 30 words show their first 30 words;
+        click “Show full comment” to read the rest.</small></p>
+      </div>
+
+      <div data-lang="zh">
+        <p>想留下评论？请在本项目的
+        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+        文件夹中新增一个 <code>.txt</code> 文件，并提交 <b>Pull request</b>。文件以
+        <code>Name:</code> 行开头（用户名，不超过 30 个字符），可选 <code>Date: YYYY-MM-DD</code>
+        行，空一行后写评论内容（不超过 1000 字）：</p>
+        <pre>Name: 你的用户名
+Date: 2026-12-16
+
+你的评论内容。</pre>
+        <p><small>Pull request 合并并重新构建网站后，评论会显示在这里。超过 30 个词的评论只显示前 30 个词，点击“展开全文”可查看全部。</small></p>
+      </div>
+
+      <div data-lang="ru">
+        <p>Хотите оставить комментарий? Откройте <b>pull request</b>, который добавляет
+        один файл <code>.txt</code> в папку
+        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+        этого проекта. Файл начинается со строки <code>Name:</code> (не более 30 символов),
+        необязательной строки <code>Date: YYYY-MM-DD</code>, пустой строки и затем текст
+        комментария (не более 1000 символов):</p>
+        <pre>Name: ваше имя
+Date: 2026-12-16
+
+Ваш комментарий.</pre>
+        <p><small>Комментарии появятся здесь после слияния pull request и пересборки сайта. Комментарии длиннее 30 слов показывают первые 30 слов; нажмите «Показать полностью», чтобы прочитать остальное.</small></p>
+      </div>
+
+      <!-- comments:start -->
+<p class="rs-center" data-lang="zh">无</p>
+<p class="rs-center" data-lang="en">None yet.</p>
+<p class="rs-center" data-lang="ru">Пока нет.</p>
+      <!-- comments:end -->
+    </section>
+
     <section class="rs-panel" id="contact">
       <h2 class="rs-panel__title" data-i18n="contact-title">Contact</h2>
       <p class="rs-center">
@@ -232,7 +285,7 @@
 const I18N = {
   en: {
     "nav-home": "Home", "nav-essays": "Essays", "nav-about": "About",
-    "about-title": "About me", "essays-title": "Essays", "topics-title": "Current topic", "contact-title": "Contact",
+    "about-title": "About me", "essays-title": "Essays", "topics-title": "Current topic", "contact-title": "Contact", "comments-title": "Comments",
     "contact-text": "Find me on", "contact-text2": ".", "contact-mail": "Email:",
     "rights": "All rights reserved.",
     "noai": "No part of this site may be reproduced or used as AI training data without permission.",
@@ -240,7 +293,7 @@ const I18N = {
   },
   zh: {
     "nav-home": "首页", "nav-essays": "随想", "nav-about": "关于",
-    "about-title": "关于我", "essays-title": "随想", "topics-title": "当前议题", "contact-title": "联系",
+    "about-title": "关于我", "essays-title": "随想", "topics-title": "当前议题", "contact-title": "联系", "comments-title": "评论",
     "contact-text": "可以在", "contact-text2": "上找到我。", "contact-mail": "邮箱：",
     "rights": "保留所有权利。",
     "noai": "本网站内容未经许可不得被转载或用作人工智能训练语料。",
@@ -248,7 +301,7 @@ const I18N = {
   },
   ru: {
     "nav-home": "Главная", "nav-essays": "Эссе", "nav-about": "Обо мне",
-    "about-title": "Обо мне", "essays-title": "Эссе", "topics-title": "Текущая тема", "contact-title": "Контакт",
+    "about-title": "Обо мне", "essays-title": "Эссе", "topics-title": "Текущая тема", "contact-title": "Контакт", "comments-title": "Комментарии",
     "contact-text": "Меня можно найти на", "contact-text2": ".", "contact-mail": "Почта:",
     "rights": "Все права защищены.",
     "noai": "Никакая часть этого сайта не может быть воспроизведена или использована как обучающие данные для ИИ без разрешения.",

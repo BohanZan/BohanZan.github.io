@@ -1,10 +1,12 @@
 ---
 title: Behind AI's Emergence Myth Lies Inadequately Disclosed Data Training
+seo_title: AI's Emergence Myth and Undisclosed Training | Insights from Huizhi
 subtitle: From Yu Deng's Challenge to the Imbalance of Rights Between AI Giants and Knowledge Producers, and the Property Rights of Mental Workers
 author: Huizhi
 lang: en
 slug: emergence-myth-data-training
 date: 2026-12-08
+updated: 2026-12-16
 ---
 
 # Behind AI's Emergence Myth Lies Inadequately Disclosed Data Training

@@ -67,6 +67,10 @@ function firstImage(body) {
 function page({ lang, meta, html, slugs, body }) {
   const title = escapeHtml(meta.title || meta.slug);
   const description = escapeHtml(meta.description || meta.subtitle || meta.title || meta.slug);
+  // <title>: optional `seo_title` front matter overrides the default "{title} | {site}".
+  const rawTitle = meta.seo_title || `${meta.title || meta.slug} | ${SITE_NAME[lang]}`;
+  if ([...rawTitle].length > 70) console.warn(`title over 70 chars (${lang}/${meta.slug}): ${rawTitle}`);
+  const pageTitle = escapeHtml(rawTitle);
   const canonical = `${SITE}/essays/${lang}/${meta.slug}.html`;
   const langBtns = LANGS.filter((l) => slugs[l])
     .map(
@@ -109,7 +113,7 @@ function page({ lang, meta, html, slugs, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- Search engines welcome; AI/ML training use is NOT permitted. -->
 <meta name="robots" content="index, follow, noai, noimageai" />
-<title>${title} | ${SITE_NAME[lang]}</title>
+<title>${pageTitle}</title>
 <meta name="description" content="${description}" />
 <link rel="canonical" href="${canonical}" />
 ${alternates}
@@ -146,6 +150,114 @@ ${html}
 </body>
 </html>
 `;
+}
+
+// --- Reader comments ------------------------------------------------------
+// Each comment is a .txt file in comments/: header lines ("Name:" required,
+// "Date: YYYY-MM-DD" optional), a blank line, then the comment body.
+// Files starting with "_" are ignored. Invalid files are skipped with a warning.
+const COMMENTS_DIR = "comments";
+const COMMENT_NAME_MAX = 30; // characters
+const COMMENT_BODY_MAX = 1000; // characters
+const COMMENT_PREVIEW_WORDS = 30;
+const INDEX_FILE = "public/index.html";
+const COMMENTS_START = "<!-- comments:start -->";
+const COMMENTS_END = "<!-- comments:end -->";
+const wordSegmenter = new Intl.Segmenter(undefined, { granularity: "word" });
+
+function parseComment(file, text) {
+  const normalized = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+  const sep = normalized.indexOf("\n\n");
+  const header = sep === -1 ? normalized : normalized.slice(0, sep);
+  const body = sep === -1 ? "" : normalized.slice(sep + 2).trim();
+  const meta = {};
+  for (const line of header.split("\n")) {
+    const i = line.indexOf(":");
+    if (i > 0) meta[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+  }
+  const problems = [];
+  if (!meta.name) problems.push("missing 'Name:' header");
+  else if ([...meta.name].length > COMMENT_NAME_MAX)
+    problems.push(`name longer than ${COMMENT_NAME_MAX} characters`);
+  if (meta.date && !/^\d{4}-\d{2}-\d{2}$/.test(meta.date))
+    problems.push("'Date:' must be YYYY-MM-DD");
+  if (!body) problems.push("empty comment body");
+  if ([...body].length > COMMENT_BODY_MAX)
+    problems.push(`body longer than ${COMMENT_BODY_MAX} characters`);
+  return { file, name: meta.name, date: meta.date, body, problems };
+}
+
+function loadComments() {
+  let files = [];
+  try {
+    files = readdirSync(COMMENTS_DIR).filter((f) => f.endsWith(".txt") && !f.startsWith("_"));
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const f of files) {
+    const c = parseComment(f, readFileSync(join(COMMENTS_DIR, f), "utf8"));
+    if (c.problems.length) {
+      console.warn(`skipped comments/${f}: ${c.problems.join("; ")}`);
+      continue;
+    }
+    out.push(c);
+  }
+  // newest first; undated comments last; then by file name
+  return out.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.file.localeCompare(b.file));
+}
+
+// Split a body into a preview of the first N words and the remainder.
+function splitPreview(body) {
+  const words = [...wordSegmenter.segment(body)].filter((s) => s.isWordLike);
+  if (words.length <= COMMENT_PREVIEW_WORDS) return { preview: body, rest: "" };
+  const last = words[COMMENT_PREVIEW_WORDS - 1];
+  const cut = last.index + last.segment.length;
+  return { preview: body.slice(0, cut).trimEnd(), rest: body.slice(cut).trim() };
+}
+
+function paragraphsToHtml(text) {
+  return text
+    .split(/\n\s*\n/)
+    .map((p) => `<p>${escapeHtml(p.trim()).replace(/\n/g, "<br />")}</p>`)
+    .join("");
+}
+
+function renderComments() {
+  const comments = loadComments();
+  if (!comments.length) {
+    return [
+      `<p class="rs-center" data-lang="zh">无</p>`,
+      `<p class="rs-center" data-lang="en">None yet.</p>`,
+      `<p class="rs-center" data-lang="ru">Пока нет.</p>`,
+    ].join("\n");
+  }
+  return comments
+    .map((c) => {
+      const { preview, rest } = splitPreview(c.body);
+      const date = c.date ? ` · <time datetime="${c.date}">${c.date}</time>` : "";
+      const more = rest
+        ? `<details class="comment-more"><summary><span data-lang="zh">展开全文</span><span data-lang="en">Show full comment</span><span data-lang="ru">Показать полностью</span></summary>${paragraphsToHtml(rest)}</details>`
+        : "";
+      return `<article class="comment">
+  <p class="comment-meta"><b>${escapeHtml(c.name)}</b>${date}</p>
+  ${paragraphsToHtml(rest ? preview + "…" : preview)}
+  ${more}
+</article>`;
+    })
+    .join("\n");
+}
+
+function updateCommentsSection() {
+  const html = readFileSync(INDEX_FILE, "utf8");
+  const a = html.indexOf(COMMENTS_START);
+  const b = html.indexOf(COMMENTS_END);
+  if (a === -1 || b === -1 || b < a) throw new Error(`${INDEX_FILE}: comments markers missing`);
+  const eol = html.includes("\r\n") ? "\r\n" : "\n";
+  const body = renderComments().replace(/\r?\n/g, eol);
+  const out = html.slice(0, a + COMMENTS_START.length) + eol + body + eol + "      " + html.slice(b);
+  writeFileSync(INDEX_FILE, out, "utf8");
+  console.log(`updated comments in ${INDEX_FILE}`);
 }
 
 // collect articles per slug so language switchers can cross-link
@@ -219,5 +331,6 @@ ${sitemapUrls.join("\n")}
 </urlset>
 `;
 writeFileSync("public/sitemap.xml", sitemap, "utf8");
+updateCommentsSection();
 console.log("wrote public/sitemap.xml");
 console.log(`done: ${count} pages`);
