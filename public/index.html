@@ -205,47 +205,67 @@
     <section class="rs-panel" id="comments">
       <h2 class="rs-panel__title" data-i18n="comments-title">Comments</h2>
 
-      <div data-lang="en">
-        <p>Want to leave a comment? Open a <b>pull request</b> that adds one
-        <code>.txt</code> file to the
-        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
-        folder of this project. The file starts with a <code>Name:</code> line
-        (max 30 characters), an optional <code>Date: YYYY-MM-DD</code> line, a
-        blank line, then your comment (max 1000 characters):</p>
+      <div class="comment-guide" data-lang="en">
+        <h3>How to leave a comment</h3>
+        <ol>
+          <li>Add a <code>.txt</code> file to the
+          <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+          folder of this project.</li>
+          <li>Fill it in as shown below and open a <b>pull request</b>.</li>
+        </ol>
         <pre>Name: your name
 Date: 2026-12-16
 
 Your comment here.</pre>
-        <p><small>Comments appear here after the pull request is merged and the
-        site is rebuilt. Comments longer than 30 words show their first 30 words;
-        click “Show full comment” to read the rest.</small></p>
+        <ul>
+          <li><code>Name:</code> required, 30 characters at most.</li>
+          <li><code>Date:</code> optional, format YYYY-MM-DD.</li>
+          <li>Comment: 1000 characters at most.</li>
+          <li><b>Length:</b> English and Russian comments are counted in words; the
+          preview shows the first 30 words (about 180 letters). Chinese comments are
+          counted in Chinese characters; the preview shows the first 50 characters.
+          Use “Show full comment” to read the rest.</li>
+        </ul>
       </div>
 
-      <div data-lang="zh">
-        <p>想留下评论？请在本项目的
-        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
-        文件夹中新增一个 <code>.txt</code> 文件，并提交 <b>Pull request</b>。文件以
-        <code>Name:</code> 行开头（用户名，不超过 30 个字符），可选 <code>Date: YYYY-MM-DD</code>
-        行，空一行后写评论内容（不超过 1000 字）：</p>
+      <div class="comment-guide" data-lang="zh">
+        <h3>如何添加评论</h3>
+        <ol>
+          <li>在本项目的
+          <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+          文件夹中新建一个 <code>.txt</code> 文件。</li>
+          <li>按下面的格式填写，然后提交 <b>Pull request</b>。</li>
+        </ol>
         <pre>Name: 你的用户名
 Date: 2026-12-16
 
 你的评论内容。</pre>
-        <p><small>Pull request 合并并重新构建网站后，评论会显示在这里。超过 30 个词的评论只显示前 30 个词，点击“展开全文”可查看全部。</small></p>
+        <ul>
+          <li><code>Name:</code> 必填，不超过 30 个字符。</li>
+          <li><code>Date:</code> 可选，格式为 YYYY-MM-DD。</li>
+          <li>评论正文不超过 1000 字。</li>
+          <li><b>字数计算：</b>中文评论按汉字计算，超过 50 个汉字时只显示前 50 字；英文和俄文评论按词计算，超过 30 词时只显示前 30 词（约 180 个字母）。其余内容点击“展开全文”查看。</li>
+        </ul>
       </div>
 
-      <div data-lang="ru">
-        <p>Хотите оставить комментарий? Откройте <b>pull request</b>, который добавляет
-        один файл <code>.txt</code> в папку
-        <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
-        этого проекта. Файл начинается со строки <code>Name:</code> (не более 30 символов),
-        необязательной строки <code>Date: YYYY-MM-DD</code>, пустой строки и затем текст
-        комментария (не более 1000 символов):</p>
+      <div class="comment-guide" data-lang="ru">
+        <h3>Как оставить комментарий</h3>
+        <ol>
+          <li>Добавьте файл <code>.txt</code> в папку
+          <a href="https://github.com/BohanZan/BohanZan.github.io/tree/main/comments" target="_blank" rel="noopener">comments/</a>
+          этого проекта.</li>
+          <li>Заполните его по образцу ниже и откройте <b>pull request</b>.</li>
+        </ol>
         <pre>Name: ваше имя
 Date: 2026-12-16
 
 Ваш комментарий.</pre>
-        <p><small>Комментарии появятся здесь после слияния pull request и пересборки сайта. Комментарии длиннее 30 слов показывают первые 30 слов; нажмите «Показать полностью», чтобы прочитать остальное.</small></p>
+        <ul>
+          <li><code>Name:</code> обязательно, не более 30 символов.</li>
+          <li><code>Date:</code> необязательно, формат YYYY-MM-DD.</li>
+          <li>Текст комментария: не более 1000 символов.</li>
+          <li><b>Подсчёт:</b> русские и английские комментарии считаются по словам; показываются первые 30 слов (около 180 букв). Китайские комментарии считаются по иероглифам; показываются первые 50 иероглифов. Остальное открывается по кнопке «Показать полностью».</li>
+        </ul>
       </div>
 
       <!-- comments:start -->

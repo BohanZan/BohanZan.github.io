@@ -93,13 +93,36 @@ html[lang^="zh"] {
 }
 
 /* --- homepage reader comments --- */
-#comments pre {
+.comment-guide {
+  border: 1px solid var(--rs-text-muted);
+  background: var(--rs-bg-content);
+  padding: var(--rs-space-3) var(--rs-space-4);
+  margin-block: var(--rs-space-3) var(--rs-space-4);
+  font-size: var(--rs-font-size-2);
+  line-height: 1.7;
+}
+.comment-guide h3 {
+  font-size: var(--rs-font-size-3);
+  margin-block: 0 var(--rs-space-2);
+}
+.comment-guide ol,
+.comment-guide ul {
+  margin-block: var(--rs-space-2);
+  padding-inline-start: var(--rs-space-4);
+}
+.comment-guide li {
+  margin-block: var(--rs-space-1);
+}
+.comment-guide pre {
   white-space: pre-wrap;
   word-break: break-word;
+  background: #fff;
+  border: 1px inset var(--rs-bevel-face);
+  padding: var(--rs-space-2) var(--rs-space-3);
+  margin-block: var(--rs-space-2) var(--rs-space-3);
   font-size: var(--rs-font-size-2);
-  margin-block: var(--rs-space-2);
 }
-#comments code {
+.comment-guide code {
   font-size: var(--rs-font-size-2);
 }
 .comment {

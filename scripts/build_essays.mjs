@@ -159,7 +159,8 @@ ${html}
 const COMMENTS_DIR = "comments";
 const COMMENT_NAME_MAX = 30; // characters
 const COMMENT_BODY_MAX = 1000; // characters
-const COMMENT_PREVIEW_WORDS = 30;
+const COMMENT_PREVIEW_WORDS = 30; // English / Russian: words
+const COMMENT_PREVIEW_HAN = 50; // Chinese: Han characters
 const INDEX_FILE = "public/index.html";
 const COMMENTS_START = "<!-- comments:start -->";
 const COMMENTS_END = "<!-- comments:end -->";
@@ -207,13 +208,29 @@ function loadComments() {
   return out.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.file.localeCompare(b.file));
 }
 
-// Split a body into a preview of the first N words and the remainder.
+// Chinese comments (Han characters are at least half of all letters) are
+// limited to COMMENT_PREVIEW_HAN Han characters; all others to COMMENT_PREVIEW_WORDS words.
+function isChinese(text) {
+  const han = (text.match(/\p{Script=Han}/gu) || []).length;
+  const letters = (text.match(/\p{L}/gu) || []).length;
+  return letters > 0 && han / letters >= 0.5;
+}
+
+// Split a body into a preview (within the limit) and the remainder.
 function splitPreview(body) {
-  const words = [...wordSegmenter.segment(body)].filter((s) => s.isWordLike);
-  if (words.length <= COMMENT_PREVIEW_WORDS) return { preview: body, rest: "" };
-  const last = words[COMMENT_PREVIEW_WORDS - 1];
-  const cut = last.index + last.segment.length;
-  return { preview: body.slice(0, cut).trimEnd(), rest: body.slice(cut).trim() };
+  let cutEnd = -1;
+  if (isChinese(body)) {
+    const hanChars = [...body.matchAll(/\p{Script=Han}/gu)];
+    if (hanChars.length <= COMMENT_PREVIEW_HAN) return { preview: body, rest: "" };
+    const last = hanChars[COMMENT_PREVIEW_HAN - 1];
+    cutEnd = last.index + last[0].length;
+  } else {
+    const words = [...wordSegmenter.segment(body)].filter((s) => s.isWordLike);
+    if (words.length <= COMMENT_PREVIEW_WORDS) return { preview: body, rest: "" };
+    const last = words[COMMENT_PREVIEW_WORDS - 1];
+    cutEnd = last.index + last.segment.length;
+  }
+  return { preview: body.slice(0, cutEnd).trimEnd(), rest: body.slice(cutEnd).trim() };
 }
 
 function paragraphsToHtml(text) {
